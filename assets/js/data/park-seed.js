@@ -177,6 +177,14 @@
     { id: 'startup', title: 'Forge startup package', sectors: ['software', 'digital-content', 'hardware'], note: 'Six months of desks, mentors and a demo day for selected startups.' },
   ];
 
+  /* The sample visit is always about a week ahead (never a Sunday), so "My visits" does not go stale. */
+  const upcomingVisitDate = () => {
+    const d = new Date();
+    d.setDate(d.getDate() + 7);
+    if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+
   window.QTSC_SEED = {
     version: '2026-11-25.northbank-1',
     companies, companyCategories, solutions, solutionCategories, units,
@@ -186,7 +194,7 @@
     incentiveSectors, incentiveGroups,
     newsletterTopics: { updates: 'Northbank news', events: 'Events', careers: 'Jobs', legal: 'Rules and policy', investment: 'Investment' },
     initialUser: {
-      bookings: [{ id: 'BK-26A1F3', unitId: 'atlas-0705', date: '2026-12-04', time: '09:30', name: 'Linh Tran', email: 'linh.tran@example.com', phone: '0901234567', people: 3, note: 'We would like to see how the floor could be split for an R&D team.', status: 'confirmed', createdAt: '2026-11-10T08:00:00.000Z' }],
+      bookings: [{ id: 'BK-26A1F3', unitId: 'atlas-0705', date: upcomingVisitDate(), time: '09:30', name: 'Linh Tran', email: 'linh.tran@example.com', phone: '0901234567', people: 3, note: 'We would like to see how the floor could be split for an R&D team.', status: 'confirmed', createdAt: '2026-11-10T08:00:00.000Z' }],
       applications: [{ id: 'AP-26B7C2', jobId: 'lattice-qa-engineer', name: 'Linh Tran', email: 'linh.tran@example.com', phone: '0901234567', cvName: 'LinhTran-CV.pdf', letter: 'I would like to work on test automation for banking apps.', status: 'submitted', createdAt: '2026-11-08T03:15:00.000Z' }],
       enquiries: [], demoRequests: [], contacts: [], newsletter: null,
     },
